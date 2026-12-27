@@ -46,6 +46,13 @@
 TARGET_BOARD_PLATFORM := msm8610
 BOARD_SOCNAME := msm8610
 
+# 架构（32位 ARM，msm8610 = Cortex-A7）
+TARGET_ARCH := arm
+TARGET_ARCH_VARIANT := armv7-a-neon
+TARGET_CPU_ABI := armeabi-v7a
+TARGET_CPU_ABI2 := armeabi
+TARGET_CPU_VARIANT := cortex-a7
+
 # 12MB recovery 分区（硬上限）
 BOARD_RECOVERYIMAGE_PARTITION_SIZE := 12582912
 
@@ -75,10 +82,3 @@ DEVICE_PATH := device/samsung/g3559
 TARGET_PREBUILT_KERNEL := $(DEVICE_PATH)/prebuilt/kernel
 BOARD_KERNEL_IMAGE_NAME := zImage
 BOARD_KERNEL_PAGESIZE := 2048
-BOARD_KERNEL_BASE := 0x00000000
-BOARD_KERNEL_CMDLINE := console=ttyMSM0,115200n8 androidboot.hardware=qcom
-BOARD_MKBOOTIMG_ARGS := --pagesize 2048 --base 0x00000000 --cmdline "co
-TARGET_ARCH := arm
-TARGET_ARCH_VARIANT := armv7-a-neon
-TARGET_CPU_ABI := armeabi-v7a
-TARGET_CPU_ABI2 := armeabi
