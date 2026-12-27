@@ -1,5 +1,5 @@
 $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base.mk)
-$(call inherit-product, vendor/twrp/twrp.mk)
+$(call inherit-product, $(SRC_TARGET_DIR)/product/twrp.mk)
 
 PRODUCT_NAME := twrp_g3559
 PRODUCT_DEVICE := g3559
