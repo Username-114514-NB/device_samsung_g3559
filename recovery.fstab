@@ -9,4 +9,4 @@
 /hidden           ext4    /dev/block/mmcblk0p24
 /modem            emmc    /dev/block/mmcblk0p2
 /sdcard           vfat    /dev/block/mmcblk1p1
-/external_sd      vfat    /dev/block/mmcblk1p1
+/external_sd      auto    /dev/block/mmcblk1p1
