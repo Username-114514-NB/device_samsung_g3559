@@ -1,6 +1,6 @@
 $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base.mk)
 
-PRODUCT_NAME := twrp_g3559
+PRODUCT_NAME := omni_g3559
 PRODUCT_DEVICE := g3559
 PRODUCT_BRAND := samsung
 PRODUCT_MANUFACTURER := samsung
