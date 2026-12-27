@@ -40,3 +40,4 @@ TARGET_PREBUILT_KERNEL := $(DEVICE_PATH)/prebuilt/kernel
 BOARD_KERNEL_IMAGE_NAME := zImage
 BOARD_KERNEL_PAGESIZE := 2048
 BOARD_KERNEL_BASE := 0x00000000
+BOARD_MKBOOTIMG_ARGS := --pagesize 2048 --base 0x00000000 --cmdline "console=ttyMSM0,115200n8 androidboot.hardware=qcom"
