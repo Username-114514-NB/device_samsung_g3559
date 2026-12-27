@@ -1,21 +1,58 @@
-# MSM8610 / Galaxy Core 2 (SM-G3559), Android 4.4.2
-TARGET_ARCH := arm
-TARGET_ARCH_VARIANT := armv7-a-neon
-TARGET_CPU_ABI := armeabi-v7a
-TARGET_CPU_ABI2 := armeabi
-TARGET_CPU_VARIANT := cortex-a7
+## MSM8610 / Galaxy Core 2 (SM-G3559), Android 4.4.2
+#TARGET_ARCH := arm
+#TARGET_ARCH_VARIANT := armv7-a-neon
+#TARGET_CPU_ABI := armeabi-v7a
+#TARGET_CPU_ABI2 := armeabi
+#TARGET_CPU_VARIANT := cortex-a7
 
-BOARD_USES_QCOM_HARDWARE := true
+#BOARD_USES_QCOM_HARDWARE := true
+#TARGET_BOARD_PLATFORM := msm8610
+#BOARD_SOCNAME := msm8610
+
+## 12MB recovery 分区（硬上限）
+#BOARD_RECOVERYIMAGE_PARTITION_SIZE := 12582912
+
+## 高通 msm8610 老屏：用 BGRA，RGBA 会花屏
+#TARGET_RECOVERY_PIXEL_FORMAT := "BGRA_8888"
+
+## 4.4 / 512MB RAM 裁剪（不裁必超 12MB）
+#TW_NO_EXFAT := true
+#TW_NO_EXFAT_FUSE := true
+#TW_EXCLUDE_MTP := true
+#TW_EXCLUDE_NTFS := true
+#TW_EXCLUDE_ENCRYPTED_BACKUPS := true
+#TW_INCLUDE_CRYPTO := false
+
+## 基础
+#TW_THEME := portrait_hdpi
+#RECOVERY_SDCARD_ON_DATA := true
+#BOARD_HAS_NO_SELECT_BUTTON := true
+
+## 4.4 关键
+##PRODUCT_COMPATIBLE_PROPERTY_EXTRA :=
+
+## 分区表
+#TARGET_RECOVERY_FSTAB := device/samsung/g3559/recovery.fstab
+#TARGET_SCREEN_DENSITY := 207
+#TARGET_BOOTLOADER_BOARD_NAME := MSM8610
+#DEVICE_PATH := device/samsung/g3559
+#TARGET_PREBUILT_KERNEL := $(DEVICE_PATH)/prebuilt/kernel
+#BOARD_KERNEL_IMAGE_NAME := zImage
+#BOARD_KERNEL_PAGESIZE := 2048
+#BOARD_KERNEL_BASE := 0x00000000
+#BOARD_MKBOOTIMG_ARGS := --pagesize 2048 --base 0x00000000 --cmdline "console=ttyMSM0,115200n8 androidboot.hardware=qcom"
+
+# G3559 (SM-G3559) / msm8610
 TARGET_BOARD_PLATFORM := msm8610
 BOARD_SOCNAME := msm8610
 
-# 12MB recovery 分区（硬上限）
+# 12MB recovery 分区
 BOARD_RECOVERYIMAGE_PARTITION_SIZE := 12582912
 
-# 高通 msm8610 老屏：用 BGRA，RGBA 会花屏
+# 高通 msm8610 老屏：BGRA，RGBA 会花屏
 TARGET_RECOVERY_PIXEL_FORMAT := "BGRA_8888"
 
-# 4.4 / 512MB RAM 裁剪（不裁必超 12MB）
+# 4.4 / 512MB RAM 裁剪
 TW_NO_EXFAT := true
 TW_NO_EXFAT_FUSE := true
 TW_EXCLUDE_MTP := true
@@ -28,16 +65,16 @@ TW_THEME := portrait_hdpi
 RECOVERY_SDCARD_ON_DATA := true
 BOARD_HAS_NO_SELECT_BUTTON := true
 
-# 4.4 关键
-#PRODUCT_COMPATIBLE_PROPERTY_EXTRA :=
-
 # 分区表
 TARGET_RECOVERY_FSTAB := device/samsung/g3559/recovery.fstab
 TARGET_SCREEN_DENSITY := 207
 TARGET_BOOTLOADER_BOARD_NAME := MSM8610
+
+# 内核
 DEVICE_PATH := device/samsung/g3559
 TARGET_PREBUILT_KERNEL := $(DEVICE_PATH)/prebuilt/kernel
 BOARD_KERNEL_IMAGE_NAME := zImage
 BOARD_KERNEL_PAGESIZE := 2048
 BOARD_KERNEL_BASE := 0x00000000
-BOARD_MKBOOTIMG_ARGS := --pagesize 2048 --base 0x00000000 --cmdline "console=ttyMSM0,115200n8 androidboot.hardware=qcom"
+BOARD_KERNEL_CMDLINE := console=ttyMSM0,115200n8 androidboot.hardware=qcom
+BOARD_MKBOOTIMG_ARGS := --pagesize 2048 --base 0x00000000 --cmdline "console=ttyMSM0,11
